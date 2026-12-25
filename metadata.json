@@ -1,0 +1,6 @@
+{
+  "name": "Student Result Management System",
+  "description": "A modern offline-ready Student Result Management System built with pure HTML5, CSS3, and Vanilla JavaScript using LocalStorage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Result Management System</title>
+    <meta
+      name="description"
+      content="A modern offline-ready Student Result Management System built with pure HTML5, CSS3, and Vanilla JavaScript using LocalStorage."
+    />
+    <meta property="og:title" content="Student Result Management System" />
+    <meta
+      property="og:description"
+      content="Manage students, classes, subjects, grades, and printable marksheets directly in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <!-- Mobile Sidebar Backdrop -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name" id="sidebarSchoolShort">Sunbeam Academy</span>
+            <span class="brand-sub">Result Portal</span>
+          </div>
+          <button
+            type="button"
+            class="icon-btn sidebar-close-btn"
+            id="sidebarCloseBtn"
+            aria-label="Close navigation menu"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="students">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Students</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="add-student">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="19" y1="8" x2="19" y2="14" />
+              <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+            <span>Add Student</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="results">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span>Manage Results</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="subjects">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Subjects</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="classes">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18" />
+              <path d="M5 21V7l7-4 7 4v14" />
+              <path d="M9 21v-6h6v6" />
+            </svg>
+            <span>Classes</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="reports">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>Reports</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p class="sidebar-session" id="sidebarSessionLabel">Session 2026</p>
+          <p class="sidebar-note">Offline Local Storage</p>
+        </div>
+      </aside>
+
+      <!-- Main Content Wrapper -->
+      <div class="main-wrapper">
+        <!-- Top Header -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="icon-btn menu-toggle-btn"
+              id="menuToggleBtn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div class="topbar-title-group">
+              <h1 class="page-title" id="pageTitle">Dashboard</h1>
+              <p class="page-breadcrumb" id="pageBreadcrumb">Overview of students, grades, and published results</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button type="button" class="btn btn-primary" id="topbarPrimaryBtn">
+              Add Student
+            </button>
+          </div>
+        </header>
+
+        <!-- Dynamic Page Container -->
+        <main class="main-content" id="mainContent">
+          <!-- ==================== DASHBOARD VIEW ==================== -->
+          <section class="view active" id="view-dashboard" data-view-panel="dashboard">
+            <div class="stats-grid" id="dashboardStats"></div>
+
+            <div class="dashboard-split">
+              <!-- Grade Distribution Chart -->
+              <div class="card chart-card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Grade Distribution</h2>
+                    <p class="card-subtitle">Final grade breakdown across evaluated students</p>
+                  </div>
+                  <span class="meta-text" id="evaluatedCountMeta">0 evaluated</span>
+                </div>
+                <div class="grade-chart" id="gradeDistributionChart"></div>
+              </div>
+
+              <!-- Recent Activity -->
+              <div class="card activity-card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Recent Activity</h2>
+                    <p class="card-subtitle">Latest updates saved locally</p>
+                  </div>
+                </div>
+                <ul class="activity-list" id="recentActivityList"></ul>
+              </div>
+            </div>
+
+            <!-- Recent Results Table -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Student Results</h2>
+                  <p class="card-subtitle">Latest evaluated marksheets and overall outcomes</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="results">
+                  Manage All Results
+                </button>
+              </div>
+              <div class="table-wrap" id="recentResultsWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================== STUDENTS VIEW ==================== -->
+          <section class="view" id="view-students" data-view-panel="students">
+            <div class="card">
+              <div class="toolbar">
+                <div class="search-field">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="studentSearchInput"
+                    placeholder="Search by student name or ID..."
+                    aria-label="Search students by name or ID"
+                  />
+                </div>
+                <div class="filter-group">
+                  <select id="studentClassFilter" aria-label="Filter by class">
+                    <option value="">All Classes</option>
+                  </select>
+                  <select id="studentSectionFilter" aria-label="Filter by section">
+                    <option value="">All Sections</option>
+                  </select>
+                  <button type="button" class="btn btn-ghost btn-sm" id="resetStudentFiltersBtn">
+                    Clear Filters
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-meta-bar">
+                <span class="meta-text" id="studentsCountMeta">Showing 0 students</span>
+              </div>
+
+              <div class="table-wrap" id="studentsTableWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================== ADD / EDIT STUDENT VIEW ==================== -->
+          <section class="view" id="view-add-student" data-view-panel="add-student">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="studentFormTitle">Add New Student</h2>
+                  <p class="card-subtitle" id="studentFormSubtitle">Enter complete student profile information</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm hidden" id="cancelEditStudentBtn">
+                  Cancel Edit
+                </button>
+              </div>
+
+              <form id="studentForm" novalidate>
+                <input type="hidden" id="editingStudentOriginalId" value="" />
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="stId">Student ID <span class="req">*</span></label>
+                    <input type="text" id="stId" name="id" placeholder="e.g. STU-2026-015" required />
+                    <span class="field-error" data-error-for="stId"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stFullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="stFullName" name="fullName" placeholder="e.g. Nadia Rahman" required />
+                    <span class="field-error" data-error-for="stFullName"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stFatherName">Father's Name <span class="req">*</span></label>
+                    <input type="text" id="stFatherName" name="fatherName" placeholder="Enter father's full name" required />
+                    <span class="field-error" data-error-for="stFatherName"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stMotherName">Mother's Name <span class="req">*</span></label>
+                    <input type="text" id="stMotherName" name="motherName" placeholder="Enter mother's full name" required />
+                    <span class="field-error" data-error-for="stMotherName"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stClass">Class <span class="req">*</span></label>
+                    <select id="stClass" name="className" required>
+                      <option value="">Select class</option>
+                    </select>
+                    <span class="field-error" data-error-for="stClass"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stSection">Section <span class="req">*</span></label>
+                    <select id="stSection" name="section" required>
+                      <option value="">Select section</option>
+                    </select>
+                    <span class="field-error" data-error-for="stSection"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stRoll">Roll Number <span class="req">*</span></label>
+                    <input type="number" id="stRoll" name="rollNumber" min="1" max="9999" placeholder="e.g. 12" required />
+                    <span class="field-error" data-error-for="stRoll"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stDob">Date of Birth <span class="req">*</span></label>
+                    <input type="date" id="stDob" name="dob" required />
+                    <span class="field-error" data-error-for="stDob"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stGender">Gender <span class="req">*</span></label>
+                    <select id="stGender" name="gender" required>
+                      <option value="">Select gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <span class="field-error" data-error-for="stGender"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="stPhone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="stPhone" name="phone" placeholder="e.g. +1 555-0148" required />
+                    <span class="field-error" data-error-for="stPhone"></span>
+                  </div>
+
+                  <div class="form-field form-field-wide">
+                    <label for="stEmail">Email Address <span class="req">*</span></label>
+                    <input type="email" id="stEmail" name="email" placeholder="e.g. student@school.edu" required />
+                    <span class="field-error" data-error-for="stEmail"></span>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="btn btn-ghost" id="resetStudentFormBtn">Reset Form</button>
+                  <button type="submit" class="btn btn-primary" id="saveStudentBtn">Save Student</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ==================== MANAGE RESULTS VIEW ==================== -->
+          <section class="view" id="view-results" data-view-panel="results">
+            <div class="results-layout">
+              <!-- Marks Editor Card -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Add or Update Subject Marks</h2>
+                    <p class="card-subtitle">Select a student to record marks. Overall Pass requires 33 or higher in every subject.</p>
+                  </div>
+                </div>
+
+                <div class="result-selector-row">
+                  <div class="form-field">
+                    <label for="resultClassFilter">Filter Students by Class</label>
+                    <select id="resultClassFilter">
+                      <option value="">All Classes</option>
+                    </select>
+                  </div>
+                  <div class="form-field result-student-select">
+                    <label for="resultStudentSelect">Select Student <span class="req">*</span></label>
+                    <select id="resultStudentSelect">
+                      <option value="">Choose a student...</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="resultEditorContainer"></div>
+              </div>
+
+              <!-- Grading Scale Reference -->
+              <div class="card grading-scale-card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Grading Scale</h2>
+                    <p class="card-subtitle">Auto-calculated per subject and overall</p>
+                  </div>
+                </div>
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Marks Range</th>
+                      <th>Grade</th>
+                      <th>Outcome</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="num-col-left">80 – 100</td><td><strong>A+</strong></td><td class="status-pass-text">Pass</td></tr>
+                    <tr><td class="num-col-left">70 – 79</td><td><strong>A</strong></td><td class="status-pass-text">Pass</td></tr>
+                    <tr><td class="num-col-left">60 – 69</td><td><strong>A-</strong></td><td class="status-pass-text">Pass</td></tr>
+                    <tr><td class="num-col-left">50 – 59</td><td><strong>B</strong></td><td class="status-pass-text">Pass</td></tr>
+                    <tr><td class="num-col-left">40 – 49</td><td><strong>C</strong></td><td class="status-pass-text">Pass</td></tr>
+                    <tr><td class="num-col-left">33 – 39</td><td><strong>D</strong></td><td class="status-pass-text">Pass</td></tr>
+                    <tr><td class="num-col-left">0 – 32</td><td><strong>F</strong></td><td class="status-fail-text">Fail</td></tr>
+                  </tbody>
+                </table>
+                <p class="scale-footnote">
+                  A student must achieve at least 33 marks in every recorded subject to receive an overall Pass status.
+                </p>
+              </div>
+            </div>
+
+            <!-- All Published Results Table -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">All Student Results</h2>
+                  <p class="card-subtitle">Overview of calculated totals, percentages, grades, and pass/fail status</p>
+                </div>
+              </div>
+
+              <div class="toolbar">
+                <div class="search-field">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="resultsTableSearch"
+                    placeholder="Search results by student name or ID..."
+                    aria-label="Search results"
+                  />
+                </div>
+                <div class="filter-group">
+                  <select id="resultsTableClassFilter" aria-label="Filter results by class">
+                    <option value="">All Classes</option>
+                  </select>
+                  <select id="resultsStatusFilter" aria-label="Filter results by status">
+                    <option value="">All Statuses</option>
+                    <option value="Pass">Passed</option>
+                    <option value="Fail">Failed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-wrap" id="allResultsTableWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================== SUBJECTS VIEW ==================== -->
+          <section class="view" id="view-subjects" data-view-panel="subjects">
+            <div class="split-manager">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="subjectFormTitle">Add Subject</h2>
+                    <p class="card-subtitle">Create or update curriculum subjects</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm hidden" id="cancelEditSubjectBtn">Cancel</button>
+                </div>
+                <form id="subjectForm" novalidate>
+                  <input type="hidden" id="editingSubjectId" value="" />
+                  <div class="form-stack">
+                    <div class="form-field">
+                      <label for="subCode">Subject Code <span class="req">*</span></label>
+                      <input type="text" id="subCode" placeholder="e.g. MATH-101" required />
+                      <span class="field-error" data-error-for="subCode"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="subName">Subject Name <span class="req">*</span></label>
+                      <input type="text" id="subName" placeholder="e.g. Mathematics" required />
+                      <span class="field-error" data-error-for="subName"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="subClassScope">Assign to Class</label>
+                      <select id="subClassScope">
+                        <option value="All Classes">All Classes</option>
+                      </select>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-field">
+                        <label for="subFullMarks">Full Marks <span class="req">*</span></label>
+                        <input type="number" id="subFullMarks" min="10" max="200" value="100" required />
+                        <span class="field-error" data-error-for="subFullMarks"></span>
+                      </div>
+                      <div class="form-field">
+                        <label for="subPassMarks">Pass Marks <span class="req">*</span></label>
+                        <input type="number" id="subPassMarks" min="1" max="200" value="33" required />
+                        <span class="field-error" data-error-for="subPassMarks"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="saveSubjectBtn">Save Subject</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Subject Directory</h2>
+                    <p class="card-subtitle" id="subjectsCountMeta">0 subjects registered</p>
+                  </div>
+                </div>
+                <div class="table-wrap" id="subjectsTableWrap"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CLASSES VIEW ==================== -->
+          <section class="view" id="view-classes" data-view-panel="classes">
+            <div class="split-manager">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="classFormTitle">Add Class</h2>
+                    <p class="card-subtitle">Configure classes and available sections</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm hidden" id="cancelEditClassBtn">Cancel</button>
+                </div>
+                <form id="classForm" novalidate>
+                  <input type="hidden" id="editingClassId" value="" />
+                  <div class="form-stack">
+                    <div class="form-field">
+                      <label for="clsName">Class Name <span class="req">*</span></label>
+                      <input type="text" id="clsName" placeholder="e.g. Grade 10" required />
+                      <span class="field-error" data-error-for="clsName"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="clsSections">Sections (comma-separated) <span class="req">*</span></label>
+                      <input type="text" id="clsSections" placeholder="e.g. A, B, C" required />
+                      <span class="field-error" data-error-for="clsSections"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="clsTeacher">Class Teacher <span class="req">*</span></label>
+                      <input type="text" id="clsTeacher" placeholder="e.g. Prof. Elena Rostova" required />
+                      <span class="field-error" data-error-for="clsTeacher"></span>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="saveClassBtn">Save Class</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Active Classes</h2>
+                    <p class="card-subtitle" id="classesCountMeta">0 classes configured</p>
+                  </div>
+                </div>
+                <div class="table-wrap" id="classesTableWrap"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== REPORTS VIEW ==================== -->
+          <section class="view" id="view-reports" data-view-panel="reports">
+            <div class="card report-controls-card no-print">
+              <div class="report-toolbar">
+                <div class="form-field">
+                  <label for="reportClassFilter">Filter by Class</label>
+                  <select id="reportClassFilter">
+                    <option value="">All Classes</option>
+                  </select>
+                </div>
+                <div class="form-field report-student-picker">
+                  <label for="reportStudentSelect">Select Student</label>
+                  <select id="reportStudentSelect">
+                    <option value="">Choose a student...</option>
+                  </select>
+                </div>
+                <div class="report-actions">
+                  <button type="button" class="btn btn-secondary" id="printReportBtn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 6 2 18 2 18 9" />
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                      <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                    Print Result
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="marksheetContainer"></div>
+          </section>
+
+          <!-- ==================== SETTINGS VIEW ==================== -->
+          <section class="view" id="view-settings" data-view-panel="settings">
+            <div class="settings-grid">
+              <!-- School Profile Settings -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">School Information</h2>
+                    <p class="card-subtitle">Displayed on the sidebar and printable marksheets</p>
+                  </div>
+                </div>
+                <form id="settingsForm" novalidate>
+                  <div class="form-stack">
+                    <div class="form-field">
+                      <label for="setSchoolName">School Name <span class="req">*</span></label>
+                      <input type="text" id="setSchoolName" required />
+                      <span class="field-error" data-error-for="setSchoolName"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="setSchoolMotto">Subtitle / Motto</label>
+                      <input type="text" id="setSchoolMotto" placeholder="e.g. Excellence in Academic Achievement" />
+                    </div>
+                    <div class="form-field">
+                      <label for="setSchoolAddress">School Address</label>
+                      <input type="text" id="setSchoolAddress" placeholder="e.g. 420 Maple Avenue, Brookside" />
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-field">
+                        <label for="setSession">Academic Session</label>
+                        <input type="text" id="setSession" placeholder="e.g. 2026" />
+                      </div>
+                      <div class="form-field">
+                        <label for="setPubDate">Date of Publication</label>
+                        <input type="date" id="setPubDate" />
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="setPrincipal">Principal Name</label>
+                      <input type="text" id="setPrincipal" placeholder="e.g. Dr. Margaret Holloway" />
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Data Backup & Management -->
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Data Backup &amp; Storage</h2>
+                    <p class="card-subtitle">Export, import, or reset your local browser records</p>
+                  </div>
+                </div>
+
+                <div class="data-summary" id="storageSummary"></div>
+
+                <div class="settings-action-list">
+                  <div class="settings-action-item">
+                    <div>
+                      <h3 class="action-item-title">Export Data (JSON)</h3>
+                      <p class="action-item-desc">Download all students, classes, subjects, results, and settings as a backup file.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="exportDataBtn">Export JSON</button>
+                  </div>
+
+                  <div class="settings-action-item">
+                    <div>
+                      <h3 class="action-item-title">Import Data (JSON)</h3>
+                      <p class="action-item-desc">Restore records from a previously exported JSON backup file.</p>
+                    </div>
+                    <label class="btn btn-secondary file-btn" for="importDataInput">
+                      Import JSON
+                      <input type="file" id="importDataInput" accept=".json,application/json" hidden />
+                    </label>
+                  </div>
+
+                  <div class="settings-action-item">
+                    <div>
+                      <h3 class="action-item-title">Reset Demo Data</h3>
+                      <p class="action-item-desc">Replace current records with the built-in sample students, classes, and results.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="resetDemoBtn">Reset Demo</button>
+                  </div>
+
+                  <div class="settings-action-item">
+                    <div>
+                      <h3 class="action-item-title">Clear All Data</h3>
+                      <p class="action-item-desc">Remove all saved records from LocalStorage and start with a blank workspace.</p>
+                    </div>
+                    <button type="button" class="btn btn-danger" id="clearAllDataBtn">Clear All</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ==================== STUDENT PROFILE MODAL ==================== -->
+    <div class="modal-overlay hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="profileModalTitle">Student Profile</h2>
+            <p class="modal-subtitle" id="profileModalSub"></p>
+          </div>
+          <button type="button" class="icon-btn" id="closeProfileModalBtn" aria-label="Close profile dialog">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="profileModalBody"></div>
+        <div class="modal-footer" id="profileModalFooter"></div>
+      </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div class="modal-overlay hidden" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalMessage">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+          <button type="button" class="icon-btn" id="confirmCancelXBtn" aria-label="Close confirmation dialog">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="confirm-message" id="confirmModalMessage"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmAcceptBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
